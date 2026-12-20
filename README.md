@@ -1,5 +1,8 @@
 # DocFlow: Document Management and Approval System
 
+[![CI](https://github.com/kartik-mone/DocFlow-Document-Management-and-Approval-System/actions/workflows/ci.yml/badge.svg)](https://github.com/kartik-mone/DocFlow-Document-Management-and-Approval-System/actions/workflows/ci.yml)
+
+
 DocFlow is a backend REST API where employees upload documents, managers approve or reject them, and admins manage users and reports. Every important action is recorded in an audit log, and email notifications are sent at key steps.
 
 Built with **FastAPI, PostgreSQL, SQLAlchemy, JWT and Docker**.

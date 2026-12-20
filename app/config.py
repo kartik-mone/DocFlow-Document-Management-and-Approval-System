@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Values are read from the .env file."""
     # Tells Pydantic which file to read
-    model_config = SettingsConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     # No default value, so these are required: the app won't start without them
     DATABASE_URL: str          # PostgreSQL connection string (database.py)
