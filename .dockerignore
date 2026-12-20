@@ -1,0 +1,9 @@
+.venv
+__pycache__
+.git
+.env
+uploads
+*.md
+*.docx
+*.pdf
+Commands.txt

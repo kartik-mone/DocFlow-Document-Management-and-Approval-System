@@ -1,0 +1,26 @@
+# Web framework: builds the REST APIs (main.py, controllers/)
+fastapi
+
+# Server that runs the app (command: uvicorn app.main:api --reload)
+uvicorn[standard]
+
+# ORM: tables as Python classes and queries (database.py, models/, services/)
+sqlalchemy>=2.0
+
+# PostgreSQL driver: lets SQLAlchemy connect (postgresql+psycopg in .env)
+psycopg[binary]
+
+# Reads settings from the .env file (config.py)
+pydantic-settings
+
+# Checks email format, needed for EmailStr (schemas/auth.py)
+email-validator
+
+# Creates and verifies JWT tokens (core/security.py, core/permissions.py)
+pyjwt
+
+# Hashes and verifies passwords (core/security.py)
+argon2-cffi
+
+# Needed for file uploads and form data (controllers/document_controller.py)
+python-multipart

@@ -1,0 +1,38 @@
+services:
+  # ---- PostgreSQL database ----
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: docflow_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}   # read from your .env file
+      POSTGRES_DB: docflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data when the container is removed
+    ports:
+      - "5433:5432"   # optional: lets pgAdmin connect (5433, as 5432 is your local PostgreSQL)
+    healthcheck:      # tells Docker when the database is ready
+      test: ["CMD-SHELL", "pg_isready -U docflow_user -d docflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---- FastAPI application ----
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file: .env    # loads SECRET_KEY, SMTP_... into the container
+    environment:
+      # Overrides DATABASE_URL from .env: inside Docker the host is "db", not "localhost"
+      DATABASE_URL: postgresql+psycopg://docflow_user:${DB_PASSWORD}@db:5432/docflow
+    depends_on:
+      db:
+        condition: service_healthy   # start the API only after the database is ready
+    volumes:
+      - uploads:/code/uploads        # keeps uploaded files
+
+volumes:
+  pgdata:
+  uploads:
